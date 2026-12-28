@@ -1,37 +1,9 @@
-// Leitura dos times a partir do cache local (data/teams.json).
-// Use SOMENTE em código de servidor (Server Components, route handlers).
-import "server-only";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+const serieA = ["Athletico-PR","Atlético-MG","Bahia","Bragantino","Corinthians","Coritiba","Cruzeiro","Flamengo","Fluminense","Fortaleza","Grêmio","Juventude","Mirassol","Novorizontino","Palmeiras","Santos","São Paulo","Vasco","Vila Nova","Vitória"];
 
-const FILE = path.join(process.cwd(), "data", "teams.json");
+const serieB = ["Athletic","Atlético-GO","Botafogo","Botafogo-SP","Ceará","Chapecoense","CRB","Criciúma","Cuiabá","Ferroviária","Goiás","Inter de Limeira","Internacional","Maringá","Náutico","Operário-PR","Remo","Santa Cruz","São Bernardo","Sport"];
 
-let memo = null;
+export const TEAMS = [...serieA, ...serieB].sort((a, b) => a.localeCompare(b));
 
-function load() {
-  if (memo) return memo;
-  try {
-    memo = JSON.parse(readFileSync(FILE, "utf8"));
-  } catch {
-    throw new Error(
-      "data/teams.json não encontrado. Rode: npm run sync:teams"
-    );
-  }
-  return memo;
-}
-
-export function getAllTeams() {
-  return load().teams;
-}
-
-export function getTeamById(id) {
-  return load().teams.find((t) => t.id === Number(id)) ?? null;
-}
-
-export function getTeamsByLeague(leagueId) {
-  return load().teams.filter((t) => t.leagueIds.includes(Number(leagueId)));
-}
-
-export function getLeagues() {
-  return load().leagues;
-}
+export const DEFAULT_DIVISIONS = Object.fromEntries(
+  TEAMS.map((t) => [t, serieA.includes(t) ? "a" : "b"])
+);

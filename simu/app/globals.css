@@ -1,32 +1,25 @@
-.container { max-width: 960px; margin: 0 auto; padding: 24px 16px; font-family: system-ui, sans-serif; }
-.container h2 { margin: 32px 0 12px; }
-.team-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.team-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
-.team-card img { object-fit: contain; flex-shrink: 0; }
-.team-card div { display: flex; flex-direction: column; min-width: 0; }
-.team-card span { font-size: 13px; color: #666; }
-
-/* ---- Simulador ---- */
-.sim { display: grid; gap: 32px; grid-template-columns: 1fr; }
-@media (min-width: 900px) { .sim { grid-template-columns: 1.2fr 1fr; align-items: start; } }
-.table-wrap { overflow-x: auto; }
-.standings { width: 100%; border-collapse: collapse; font-size: 14px; }
-.standings th, .standings td { padding: 6px 8px; text-align: center; border-bottom: 1px solid #eee; }
-.standings .left { text-align: left; }
-.team-cell { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.standings tr.zone-top td:first-child { box-shadow: inset 4px 0 0 #1a73e8; }
-.standings tr.zone-bottom td:first-child { box-shadow: inset 4px 0 0 #d93025; }
-.legend { list-style: none; display: flex; gap: 16px; padding: 0; font-size: 13px; }
-.legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: #999; }
-.legend .zone-top::before { background: #1a73e8; }
-.legend .zone-bottom::before { background: #d93025; }
-.round-nav { display: flex; gap: 8px; margin-bottom: 12px; }
-.round-nav select { flex: 1; }
-.games { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.game { display: grid; grid-template-columns: 1fr 40px 12px 40px 1fr; gap: 6px; align-items: center; font-size: 14px; }
-.game .home { display: flex; justify-content: flex-end; align-items: center; gap: 8px; text-align: right; }
-.game .away { display: flex; align-items: center; gap: 8px; }
-.game input { width: 40px; padding: 6px 0; text-align: center; font-size: 16px; }
-.game span:nth-child(3) { text-align: center; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
-.actions button, .round-nav button { padding: 6px 12px; cursor: pointer; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0f3d2e; color: #f5f7f2; font-family: system-ui, sans-serif; }
+main { max-width: 1100px; margin: auto; padding: 24px 16px; display: grid; gap: 16px; }
+a { color: #ffd84d; }
+h1 { font-size: 2.2rem; border-bottom: 3px solid #f5f7f2; padding-bottom: 8px; }
+h2 { margin-bottom: 8px; }
+button, select, input, .action { font: inherit; padding: 8px 12px; border: 1px solid #7fa894; background: #17503d; color: inherit; border-radius: 4px; }
+button { cursor: pointer; }
+button:disabled { opacity: .4; }
+.action { display: block; margin-top: 12px; text-align: center; background: #ffd84d; color: #10261d; font-weight: 700; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; align-items: start; }
+.team { margin: 0 6px 6px 0; }
+.nav { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.match { display: grid; grid-template-columns: 1fr 48px 16px 48px 1fr; gap: 6px; align-items: center; text-align: center; margin-bottom: 6px; }
+.match span:first-child { text-align: right; }
+.match span:last-child { text-align: left; }
+.match input { width: 48px; padding: 6px; text-align: center; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+th, td { padding: 6px; text-align: center; border-bottom: 1px solid #2d6a54; }
+td:nth-child(2) { text-align: left; white-space: nowrap; }
+.up td:first-child { background: #1f9d55; }
+.playoff td:first-child { background: #b7860b; }
+.down td:first-child { background: #c0392b; }
+.crest { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; }
