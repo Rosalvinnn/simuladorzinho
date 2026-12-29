@@ -5,6 +5,7 @@ import { useState } from "react";
 import Match, { randomScore, isFilled } from "../../../components/Match";
 import Playoffs from "../../../components/Playoffs";
 import SerieC from "../../../components/SerieC";
+import SerieD from "../../../components/SerieD";
 import Table from "../../../components/Table";
 import { TEAMS, DEFAULT_DIVISIONS, SIZES } from "../../../lib/teams";
 import { buildSchedule, buildTable, matchKey } from "../../../lib/simulator";
@@ -34,6 +35,10 @@ export default function Simulator() {
   const teams = TEAMS.filter((t) => divisions[t] === leagueId);
   if (!SIZES[leagueId] || teams.length !== SIZES[leagueId]) {
     return <main><p>Essa série não está completa.</p><Link href="/">Escolher times</Link></main>;
+  }
+
+  if (leagueId === "d") {
+    return <SerieD teams={teams} results={results} setResults={setResults} finals={finals} setFinals={setFinals} />;
   }
 
   const full = buildSchedule(teams);

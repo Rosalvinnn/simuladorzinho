@@ -8,7 +8,7 @@ export function useSaved(key, initial) {
     let next = initial;
     try {
         const saved = localStorage.getItem(key);
-        if (saved) next = JSON.parse(saved);
+        if (saved) next = { ...initial, ...JSON.parse(saved) };
     } catch {}
     setValue(next);
     setLoadedKey(key);
