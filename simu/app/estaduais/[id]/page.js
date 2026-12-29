@@ -67,6 +67,16 @@ export default function Estadual() {
     setResults(next);
   };
 
+    const changeRound = (random) => {
+    const next = { ...results };
+    schedule[round].forEach(([h, a]) => {
+      const key = matchKey(h, a);
+      if (random) next[key] = randomScore();
+      else delete next[key];
+    });
+    setResults(next);
+  };
+
   const fillStage = (ties) => {
     const next = { ...results };
     ties.forEach((t) => {

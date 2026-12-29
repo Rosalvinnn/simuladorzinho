@@ -72,6 +72,15 @@ export default function SerieD({ teams, results, setResults, finals, setFinals }
     });
     setResults(next);
   };
+      const changeRound = (matches, random) => {
+    const next = { ...results };
+    matches.forEach(([h, a]) => {
+      const key = matchKey(h, a);
+      if (random) next[key] = randomScore();
+      else delete next[key];
+    });
+    setResults(next);
+  };
 
   const fillStage = (ties) => {
     const next = { ...finals };
@@ -108,7 +117,9 @@ export default function SerieD({ teams, results, setResults, finals, setFinals }
         <section>
           {current.schedule.map((round, r) => (
             <div className="tie" key={`${group}-${r}`}>
-              <p>Rodada {r + 1}</p>
+            <p>Rodada {r + 1}</p>
+              <button onClick={() => changeRound(round, true)}>Preencher rodada</button>
+              <button onClick={() => changeRound(round, false)}>Limpar rodada</button>
               {round.map(([h, a]) => {
                 const key = matchKey(h, a);
                 return <Match key={key} home={h} away={a} score={results[key]}

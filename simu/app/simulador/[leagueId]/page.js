@@ -45,11 +45,12 @@ export default function Simulator() {
   const schedule = leagueId === "c" ? full.slice(0, teams.length - 1) : full;
   const table = buildTable(teams, schedule, results);
 
-  const fillRound = () => {
+      const changeRound = (random) => {
     const next = { ...results };
     schedule[round].forEach(([h, a]) => {
       const key = matchKey(h, a);
-      if (!isFilled(next[key])) next[key] = randomScore();
+      if (random) next[key] = randomScore();
+      else delete next[key];
     });
     setResults(next);
   };
@@ -75,7 +76,8 @@ export default function Simulator() {
             <button disabled={round === schedule.length - 1} onClick={() => setRound(round + 1)}>Próxima</button>
           </div>
 
-          <button onClick={fillRound}>Preencher rodada</button>
+            <button onClick={() => changeRound(true)}>Preencher rodada</button>
+            <button onClick={() => changeRound(false)}>Limpar rodada</button>
 
           {schedule[round].map(([h, a]) => {
             const key = matchKey(h, a);
