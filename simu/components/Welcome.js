@@ -23,7 +23,7 @@ export default function Welcome() {
         <span className="ball" aria-hidden="true">⚽</span>
       </div>
       <h1>Bem-vindo ao simulador</h1>
-      <p>Monte as Séries A, B, C e D e diversos campeonatos e decida cada placar.</p>
+      <p>Monte as Séries A, B, C e D e diversos campeonatos, decida cada placar.</p>
       <button autoFocus onClick={start}>Começar</button>
     </div>
   );
